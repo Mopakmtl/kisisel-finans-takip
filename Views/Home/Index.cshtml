@@ -1,0 +1,99 @@
+﻿@model IEnumerable<FinansTakip.Models.Islem>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+@if (Context.Session.GetInt32("KullaniciId") != null)
+{
+    var kullanici = ViewBag.Kullanici as FinansTakip.Models.Kullanici;
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow border-0 text-white" style="background: linear-gradient(135deg, #6f42c1, #6610f2);">
+                <div class="card-body text-center">
+                    <i class="bi bi-wallet2" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Toplam Bakiye</h5>
+                    <h2 class="fw-bold">@kullanici?.Bakiye.ToString("C2")</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow border-0 text-white" style="background: linear-gradient(135deg, #28a745, #20c997);">
+                <div class="card-body text-center">
+                    <i class="bi bi-graph-up-arrow" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Toplam Gelir</h5>
+                    <h2 class="fw-bold">@Model?.Where(i => i.Tip == "Gelir").Sum(i => i.Tutar).ToString("C2")</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow border-0 text-white" style="background: linear-gradient(135deg, #dc3545, #e74c3c);">
+                <div class="card-body text-center">
+                    <i class="bi bi-graph-down-arrow" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Toplam Gider</h5>
+                    <h2 class="fw-bold">@Model?.Where(i => i.Tip == "Gider").Sum(i => i.Tutar).ToString("C2")</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-header text-white fw-bold" style="background-color: #6f42c1;">
+            <i class="bi bi-clock-history"></i> Son İşlemler
+        </div>
+        <div class="card-body">
+            @if (!Model.Any())
+            {
+                <p class="text-muted text-center py-3">Henüz işlem bulunmuyor.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead style="background-color: #f3e8ff;">
+                            <tr>
+                                <th>Başlık</th>
+                                <th>Kategori</th>
+                                <th>Tutar</th>
+                                <th>Tarih</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var islem in Model)
+                            {
+                                <tr>
+                                    <td class="fw-bold">@islem.Baslik</td>
+                                    <td><span class="badge" style="background-color: #6f42c1;">@islem.Kategori.Ad</span></td>
+                                    <td>
+                                        @if (islem.Tip == "Gelir")
+                                        {
+                                            <span class="text-success fw-bold">+@islem.Tutar.ToString("C2")</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-danger fw-bold">-@islem.Tutar.ToString("C2")</span>
+                                        }
+                                    </td>
+                                    <td><small>@islem.Tarih.ToShortDateString()</small></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            <a asp-controller="Islem" asp-action="Create" class="btn btn-primary" style="background-color: #6f42c1; border-color: #6f42c1;">Yeni İşlem</a>
+            <a asp-controller="Islem" asp-action="Index" class="btn btn-outline-secondary">Tüm İşlemler</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="text-center py-5">
+        <i class="bi bi-wallet2 text-purple" style="font-size: 5rem; color: #6f42c1;"></i>
+        <h1 class="display-4 fw-bold mt-3" style="color: #6f42c1;">Finans Takip</h1>
+        <p class="lead text-muted">Gelir ve giderlerinizi kolayca takip edin</p>
+        <div class="mt-4">
+            <a asp-controller="Kullanici" asp-action="Register" class="btn btn-lg" style="background-color: #6f42c1; color: white; border: none;">Hemen Başla</a>
+            <a asp-controller="Kullanici" asp-action="Login" class="btn btn-lg btn-outline-secondary ms-2">Giriş Yap</a>
+        </div>
+    </div>
+}

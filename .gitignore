@@ -1,0 +1,17 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.sln.docstates
+*.userprefs
+*.csproj.user
+packages/
+*.nupkg
+*.cache
+*.dll
+*.exe
+*.pdb
+*.vs/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,40 @@
+@model FinansTakip.Models.Kullanici
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-0">
+            <div class="card-body p-4">
+                <h3 class="text-center fw-bold mb-4" style="color: #6f42c1;"><i class="bi bi-person-plus"></i> Kayıt Ol</h3>
+                <form asp-action="Register" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="mb-3">
+                        <label asp-for="AdSoyad" class="form-label">Ad Soyad</label>
+                        <input asp-for="AdSoyad" class="form-control" placeholder="Adınız ve soyadınız" />
+                        <span asp-validation-for="AdSoyad" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" placeholder="Email adresiniz" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Sifre" class="form-label">Şifre</label>
+                        <input asp-for="Sifre" type="password" class="form-control" placeholder="Şifreniz" />
+                        <span asp-validation-for="Sifre" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn w-100 text-white" style="background-color: #6f42c1;">Kayıt Ol</button>
+                </form>
+                <p class="text-center mt-3 mb-0">
+                    Zaten üye misiniz? <a asp-action="Login" style="color: #6f42c1;">Giriş Yap</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
